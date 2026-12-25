@@ -1,0 +1,358 @@
+:root {
+  --papel: #d5d3da;
+  --tinta: #2c3654;
+  /* tamanho dos desenhos: igual nos 4 cantos */
+  --u: min(0.15vw, 0.09vh);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+/* fundo fixo (funciona também no celular) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("imagens/tl.webp") left top / calc(580 * var(--u)) auto no-repeat,
+    url("imagens/tr.webp") right top / calc(306 * var(--u)) auto no-repeat,
+    url("imagens/bl.webp") left bottom / calc(430 * var(--u)) auto no-repeat,
+    url("imagens/br.webp") right bottom / calc(306 * var(--u)) auto no-repeat,
+    url("imagens/papel.jpg") center / 560px auto repeat,
+    var(--papel);
+}
+
+/* altura provisória para testar o scroll */
+.abertura,
+.historia {
+  min-height: 100vh;
+}
+
+/* ===== CARTA ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+.abertura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 48px 18px 32px;
+}
+
+.carta {
+  position: relative;
+  width: min(620px, 100%);
+  padding: clamp(56px, 8vw, 72px) clamp(28px, 7vw, 68px);
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(250, 246, 238, 0.92) 45%,
+      rgba(214, 209, 210, 0.75)
+    ),
+    url("imagens/papel.jpg");
+  border: 1px solid var(--tinta);
+  outline: 1px solid rgba(44, 54, 84, 0.45);
+  outline-offset: 6px;
+  box-shadow:
+    inset 0 0 50px rgba(44, 54, 84, 0.14),
+    0 22px 50px rgba(30, 38, 66, 0.25);
+  font:
+    500 clamp(1.12rem, 2.6vw, 1.26rem)/1.65 "Cormorant Garamond",
+    Georgia,
+    serif;
+  text-align: center;
+}
+
+.canto {
+  position: absolute;
+  width: clamp(52px, 12vw, 80px);
+  height: clamp(52px, 12vw, 80px);
+}
+.se {
+  top: 6px;
+  left: 6px;
+}
+.sd {
+  top: 6px;
+  right: 6px;
+  transform: scaleX(-1);
+}
+.ie {
+  bottom: 6px;
+  left: 6px;
+  transform: scaleY(-1);
+}
+.id {
+  bottom: 6px;
+  right: 6px;
+  transform: scale(-1);
+}
+
+.carta h1 {
+  font:
+    400 clamp(2rem, 6vw, 2.8rem)/1.15 "Italiana",
+    Georgia,
+    serif;
+  text-wrap: balance;
+}
+
+.divisor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 26px;
+  font-size: 0.8rem;
+}
+.divisor::before,
+.divisor::after {
+  content: "";
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tinta));
+}
+.divisor::after {
+  transform: scaleX(-1);
+}
+
+.carta p + p {
+  margin-top: 1em;
+}
+
+.carta .assinatura {
+  margin-top: 1.8em;
+  font-style: italic;
+  font-size: 1.15em;
+  text-align: right;
+}
+
+.continuar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(245, 242, 238, 0.95),
+    transparent
+  );
+  color: var(--tinta);
+  font:
+    italic 500 1.15rem "Cormorant Garamond",
+    Georgia,
+    serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* seta: haste fina + ponta + losango */
+.seta {
+  position: relative;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(transparent, var(--tinta));
+  animation: descer 2.4s ease-in-out infinite;
+}
+.seta::before,
+.seta::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+.seta::after {
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border-right: 1px solid var(--tinta);
+  border-bottom: 1px solid var(--tinta);
+  transform: translateX(-50%) rotate(45deg);
+}
+.seta::before {
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--tinta);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@keyframes descer {
+  50% {
+    translate: 0 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .seta {
+    animation: none;
+  }
+}
+
+/* ===== LINHA DO TEMPO ===== */
+.historia {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  padding: 80px 24px;
+  font:
+    500 1.2rem/1.6 "Cormorant Garamond",
+    Georgia,
+    serif;
+  text-align: center;
+}
+.historia h2 {
+  font:
+    400 clamp(2.2rem, 7vw, 3.2rem) "Italiana",
+    Georgia,
+    serif;
+}
+
+.momento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  margin: 24px 0;
+}
+
+.moldura {
+  position: relative;
+  width: min(340px, 100%);
+  justify-self: center;
+  aspect-ratio: 4 / 5;
+  padding: 12px;
+  background: #f4f0ea;
+  border: 1px solid var(--tinta);
+  outline: 1px solid rgba(44, 54, 84, 0.45);
+  outline-offset: 6px;
+  box-shadow: 0 18px 38px rgba(30, 38, 66, 0.25);
+}
+.moldura::after {
+  content: "✦";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  translate: -50%;
+  padding: 0 10px;
+  background: #f4f0ea;
+  font-size: 1rem;
+}
+.moldura span {
+  position: absolute;
+  inset: 12px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(44, 54, 84, 0.4);
+  font-style: italic;
+}
+.moldura img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.legenda,
+.epilogo {
+  padding: 28px 24px;
+  background: radial-gradient(
+    closest-side,
+    rgba(245, 242, 238, 0.96) 70%,
+    rgba(245, 242, 238, 0)
+  );
+}
+.legenda h3 {
+  font:
+    400 1.9rem/1.2 "Italiana",
+    Georgia,
+    serif;
+}
+.legenda small {
+  display: block;
+  margin: 6px 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(44, 54, 84, 0.35);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+/* alterna os lados */
+.momento:nth-of-type(even) .moldura {
+  order: 2;
+}
+
+.trilha {
+  display: block;
+  width: min(300px, 70%);
+  margin: 0 auto;
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.trilha:nth-of-type(even) {
+  transform: scaleX(-1);
+}
+
+.epilogo {
+  margin-top: 56px;
+  font-style: italic;
+  font-size: 1.35rem;
+}
+.epilogo p + p {
+  margin-top: 1em;
+}
+
+@media (max-width: 640px) {
+  .momento {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .momento:nth-of-type(even) .moldura {
+    order: 0;
+  }
+  .trilha {
+    width: 180px;
+    rotate: 0deg;
+  }
+}
+
+/* ===== BOTÃO DO PRÓXIMO CAPÍTULO ===== */
+.botao-capitulo {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 30px;
+  background: var(--tinta);
+  color: #f4f0ea;
+  border: 1px solid var(--tinta);
+  outline: 1px solid rgba(44, 54, 84, 0.45);
+  outline-offset: 5px;
+  font-style: normal;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.botao-capitulo:hover,
+.botao-capitulo:focus-visible {
+  background: #f4f0ea;
+  color: var(--tinta);
+}
